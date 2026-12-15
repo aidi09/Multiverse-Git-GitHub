@@ -1,7 +1,6 @@
 # Multiverse Git & GitHub — Editorial Field Manual
 
 **Author:** Kamal Aidi  
-**Contact:** kamalaidi999@gmail.com  
 
 ## Folder Architecture (Separated by Language)
 
@@ -25,34 +24,3 @@ Multiverse Git & GitHub/
 ├── .github/workflows/deploy.yml          # Automated GitHub Pages Deployment
 └── .gitignore                            # Protects .env & Signing Keystores
 ```
-
----
-
-## 1. Publish to GitHub & GitHub Pages
-
-```bash
-cd "Multiverse Git & GitHub"
-git init
-git branch -M main
-git add .
-git commit -m "Initial release: Multiverse Git & GitHub by Kamal Aidi"
-gh repo create multiverse-git-github --public --source=. --push
-```
-
-Enable **Settings → Pages → Source: GitHub Actions** in your repository to publish the live web app automatically.
-
----
-
-## 2. Build Signed `.aab` for Google Play Store
-
-1. Install Capacitor dependencies and generate the native Android project:
-   ```bash
-   npm install
-   npm run android:init
-   npm run android:sync
-   ```
-2. Open in Android Studio (`npm run android:open`) or generate your Play Store Android App Bundle:
-   ```bash
-   npm run playstore:aab
-   ```
-3. Upload `android/app/build/outputs/bundle/release/app-release.aab` to the **Google Play Console**.
