@@ -1,0 +1,19 @@
+{
+  "name": "Multiverse Git & GitHub",
+  "short_name": "Multiverse Git",
+  "description": "Interactive Editorial Field Manual & Grimoire for Git & GitHub by Kamal Aidi.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF9F6",
+  "theme_color": "#FAF9F6",
+  "categories": ["education", "developer", "books"],
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2111/2111288.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF9F6" />
+  <meta name="description" content="Multiverse Git & GitHub — Interactive Editorial Field Manual & Grimoire by Kamal Aidi." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Multiverse Git" />
+  <title>Multiverse Git &amp; GitHub — Editorial Field Manual by Kamal Aidi</title>
+
+  <!-- PWA / Google Play Store TWA Manifest -->
+  <link rel="manifest" href="./manifest.webmanifest" />
+
+  <!-- Tailwind CSS & Google Fonts -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Modular Stylesheet -->
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body class="min-h-screen font-sans antialiased pb-28 selection:bg-rose-200 selection:text-stone-900">
+
+  <!-- =========================================================
+       GLOBAL MAC POKEY POINTER STICK (ACTIVE ACROSS ALL SECTIONS)
+  ========================================================== -->
+  <div id="pokeyStickLayer" aria-hidden="true">
+    <div id="pokeyComboBadge">Tap!</div>
+    <div id="pokeyStickPivot">
+      <!-- Diagonal Wooden Stick Rod extending toward bottom-right -->
+      <div class="pokey-rod"></div>
+      <!-- White Cartoon Gloved Pointing Hand with 3 Cuff Stripes -->
+      <svg class="pokey-glove-svg" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g transform="rotate(-38 42 42)">
+          <!-- Index Finger Pointing Up-Left -->
+          <path d="M35 52 L35 16 C35 10.5 44 10.5 44 16 L44 46" fill="#FFFFFF" stroke="#141413" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Middle, Ring & Pinky Curled Knuckles -->
+          <path d="M44 42 C44 36.5 53 36.5 53 42 L53 50" fill="#FFFFFF" stroke="#141413" stroke-width="5" stroke-linecap="round"/>
+          <path d="M53 45 C53 40 62 40 62 45 L62 53" fill="#FFFFFF" stroke="#141413" stroke-width="5" stroke-linecap="round"/>
+          <path d="M62 49 C62 44.5 70 44.5 70 49 L70 61 C70 72 62 79 51 79 L37 79 C27 79 21 72 21 62 L21 53 C21 47.5 29 47.5 29 53 L29 58 L35 58 L35 46" fill="#FFFFFF" stroke="#141414" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Palm Inner Crease -->
+          <path d="M33 58 C38 56 44 58 47 62" stroke="#141413" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- Glove Wrist Cuff with 3 Vertical Stripes -->
+          <rect x="27" y="77" width="34" height="15" rx="6" fill="#FFFFFF" stroke="#141413" stroke-width="4.5"/>
+          <line x1="36" y1="80" x2="36" y2="89" stroke="#141413" stroke-width="3" stroke-linecap="round"/>
+          <line x1="44" y1="80" x2="44" y2="89" stroke="#141413" stroke-width="3" stroke-linecap="round"/>
+          <line x1="52" y1="80" x2="52" y2="89" stroke="#141413" stroke-width="3" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       STICKY EDITORIAL NAVIGATION BAR
+  ========================================================== -->
+  <header class="sticky top-0 z-40 bg-[#FAF9F6]/90 backdrop-blur-md border-b border-stone-200/90">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <a href="#top" onclick="showMainWorkspace(); jumpToSlide(0); return false;" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-full bg-stone-900 text-[#FAF9F6] flex items-center justify-center font-serif italic text-lg shadow-sm group-hover:bg-rose-700 transition">
+          M
+        </span>
+        <div>
+          <span class="font-serif text-xl tracking-tight text-stone-900">Multiverse Git</span>
+          <span class="hidden md:inline-block font-mono text-[10px] uppercase tracking-widest text-stone-400 ml-2">Field Manual</span>
+        </div>
+      </a>
+
+      <!-- Center Quick Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-5 text-xs font-medium text-stone-600">
+        <button onclick="showMainWorkspace(); jumpToSlide(1)" class="hover:text-stone-950 transition cursor-pointer">Grimoire Book</button>
+        <button onclick="showMainWorkspace(); jumpToSlide(2)" class="hover:text-stone-950 transition cursor-pointer">TVA Timeline</button>
+        <button onclick="showMainWorkspace(); jumpToSlide(3)" class="hover:text-stone-950 transition cursor-pointer">Infinity Stones</button>
+        <button onclick="showMainWorkspace(); jumpToSlide(4)" class="hover:text-stone-950 transition cursor-pointer">Certificate</button>
+      </nav>
+
+      <!-- Right Controls: Search, Pokey Toggle, Download App, Mastery Bar & Auth -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <!-- Search Input -->
+        <div class="relative hidden sm:block w-40 md:w-48">
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-[11px]"></i>
+          <input
+            id="hudSearchInput"
+            type="text"
+            placeholder="Find page... ( / )"
+            oninput="handleSearchFilter(this.value)"
+            class="w-full bg-white border border-stone-200 focus:border-stone-900 rounded-full pl-8 pr-3 py-1.5 font-mono text-xs text-stone-800 placeholder-stone-400 outline-none transition"
+          />
+        </div>
+
+        <!-- Pokey Stick Toggle -->
+        <button
+          id="pokeyToggleBtn"
+          onclick="togglePokeyStick()"
+          class="px-3 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-300/80 text-stone-900 font-mono text-[11px] font-semibold transition cursor-pointer flex items-center gap-1.5"
+          title="Toggle Pokey Pointer Stick"
+        >
+          <span>👆</span><span id="pokeyToggleLabel">Pokey: On</span>
+        </button>
+
+        <!-- Download App Button -->
+        <button
+          onclick="openDownloadAppView()"
+          class="px-3.5 py-1.5 rounded-full bg-rose-700 hover:bg-rose-800 text-white text-xs font-semibold transition cursor-pointer flex items-center gap-1.5 shadow-sm"
+        >
+          <i class="fa-solid fa-mobile-screen-button text-[11px]"></i>
+          <span>Download App</span>
+        </button>
+
+        <!-- Mastery Pill -->
+        <button
+          onclick="showMainWorkspace(); jumpToSlide(4)"
+          class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-stone-200 hover:border-stone-400 text-xs font-medium text-stone-700 transition cursor-pointer"
+          title="View Mastery Progress & Certificate"
+        >
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span id="masteryCountText" class="font-mono text-[11px] font-semibold">0 / 25</span>
+          <div class="w-10 h-1.5 bg-stone-100 rounded-full overflow-hidden">
+            <div id="masteryProgressBar" class="h-full bg-emerald-600 transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </button>
+
+        <!-- Auth Account Button -->
+        <div id="authHeaderSlot">
+          <button
+            onclick="openAuthModal('login')"
+            class="px-3.5 py-1.5 rounded-full bg-stone-900 hover:bg-stone-800 text-white text-xs font-semibold transition cursor-pointer"
+          >
+            Sign In
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       VIEW 1: MAIN EDITORIAL FIELD MANUAL WORKSPACE
+  ========================================================== -->
+  <main id="mainEditorialWorkspace" class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 space-y-16">
+
+    <!-- SLIDE 0: EDITORIAL HERO -->
+    <section id="top" data-slide="0" data-title="01. Editorial Overview" class="deck-section">
+      <div class="editorial-card rounded-3xl p-7 sm:p-12 relative overflow-hidden">
+        <div class="max-w-3xl space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-rose-50 border border-rose-200/80 font-mono text-[11px] font-semibold text-rose-800">
+            <span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span>
+            INTERACTIVE VERSION CONTROL GRIMOIRE • 25 COMMANDS
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-6xl text-stone-900 leading-[1.08] tracking-tight">
+            Master <span class="red-hl">Git &amp; GitHub</span> Across Every Timeline in the Multiverse.
+          </h1>
+
+          <p class="text-base sm:text-lg text-stone-600 leading-relaxed max-w-2xl">
+            An editorial field manual pairing all 25 essential Git &amp; GitHub commands with Marvel-inspired real-world scenarios, a tactile 3D page-turning grimoire, live TVA timeline branching, and an official engraved mastery certificate.
+          </p>
+
+          <!-- Primary Editorial CTA Row -->
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button onclick="jumpToSlide(1)" class="px-5 py-3 rounded-full bg-stone-900 hover:bg-stone-800 text-white text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center gap-2 shadow-sm">
+              <i class="fa-solid fa-book-open"></i>
+              <span>Open the 3D Grimoire</span>
+            </button>
+            <button onclick="openDownloadAppView()" class="px-5 py-3 rounded-full bg-rose-700 hover:bg-rose-800 text-white text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center gap-2 shadow-sm">
+              <i class="fa-solid fa-download"></i>
+              <span>Download App (Android / iOS)</span>
+            </button>
+            <button onclick="jumpToSlide(4)" class="px-5 py-3 rounded-full bg-white hover:bg-stone-50 border border-stone-300 text-stone-800 text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center gap-2">
+              <i class="fa-solid fa-award text-amber-600"></i>
+              <span>Claim Certificate</span>
+            </button>
+          </div>
+
+          <!-- Editorial Metrics Strip -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-stone-200/80 max-w-xl">
+            <div>
+              <div class="font-serif text-2xl sm:text-3xl text-stone-900">25 Pages</div>
+              <div class="font-mono text-[11px] text-stone-500">4 Core Chapters</div>
+            </div>
+            <div>
+              <div class="font-serif text-2xl sm:text-3xl text-stone-900">6 Stones</div>
+              <div class="font-mono text-[11px] text-stone-500">Live Diff Matrix</div>
+            </div>
+            <div>
+              <div class="font-serif text-2xl sm:text-3xl text-stone-900">100%</div>
+              <div class="font-mono text-[11px] text-stone-500">Certificate Gate</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 1: THE MULTIVERSE OPEN BOOK GRIMOIRE (PHASES 01–04) -->
+    <section id="grimoireSection" data-slide="1" data-title="02. The Multiverse Open Book" class="deck-section space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-stone-200 pb-4">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-rose-700">Interactive 3D Codex // Pages 1–25</span>
+          <h2 class="font-serif text-3xl sm:text-5xl text-stone-900 mt-1">
+            The Multiverse <span class="red-hl">Open Book Grimoire</span>
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Page Flip Sound Toggle -->
+          <button
+            id="soundToggleBtn"
+            onclick="togglePageSound()"
+            class="px-3.5 py-2 rounded-full bg-white hover:bg-stone-50 border border-stone-200 text-stone-700 font-mono text-xs font-medium transition cursor-pointer flex items-center gap-1.5"
+          >
+            <i id="soundToggleIcon" class="fa-solid fa-volume-high text-rose-700"></i>
+            <span id="soundToggleLabel">Page Sound: On</span>
+          </button>
+
+          <!-- Download Full Book Button -->
+          <button
+            onclick="downloadGrimoireBook()"
+            class="px-4 py-2 rounded-full bg-stone-900 hover:bg-stone-800 text-white text-xs font-semibold transition cursor-pointer flex items-center gap-1.5 shadow-sm"
+          >
+            <i class="fa-solid fa-book-bookmark"></i>
+            <span>Download Book</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Chapter Bookmark Tabs -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="turnToPage(0)" data-chapter="1" class="chapter-tab px-3.5 py-1.5 rounded-full border border-stone-200 bg-white text-xs font-semibold text-stone-700 hover:border-stone-900 transition cursor-pointer">
+            Ch. 01 • Suit Calibration (1–3)
+          </button>
+          <button onclick="turnToPage(3)" data-chapter="2" class="chapter-tab px-3.5 py-1.5 rounded-full border border-stone-200 bg-white text-xs font-semibold text-stone-700 hover:border-stone-900 transition cursor-pointer">
+            Ch. 02 • Hall of Armor (4–9)
+          </button>
+          <button onclick="turnToPage(9)" data-chapter="3" class="chapter-tab px-3.5 py-1.5 rounded-full border border-stone-200 bg-white text-xs font-semibold text-stone-700 hover:border-stone-900 transition cursor-pointer">
+            Ch. 03 • TVA Time Heist (10–15)
+          </button>
+          <button onclick="turnToPage(15)" data-chapter="4" class="chapter-tab px-3.5 py-1.5 rounded-full border border-stone-200 bg-white text-xs font-semibold text-stone-700 hover:border-stone-900 transition cursor-pointer">
+            Ch. 04 • S.H.I.E.L.D. Cloud (16–25)
+          </button>
+        </div>
+
+        <div class="font-mono text-xs text-stone-500">
+          Page <span id="currentPageLabel" class="font-bold text-stone-900">1</span> of <span class="font-bold text-stone-900">25</span>
+        </div>
+      </div>
+
+      <!-- 3D Open Book Stage -->
+      <div class="book-stage-wrapper relative">
+        <div class="book-binding-cover rounded-3xl p-3 sm:p-5 shadow-xl">
+          <div class="book-spread-container grid grid-cols-1 lg:grid-cols-2 relative rounded-2xl overflow-hidden bg-[#FFFDF9] border border-stone-300/90 min-h-[470px]">
+            <!-- Central Spine Shadow -->
+            <div class="hidden lg:block book-spine-crease"></div>
+
+            <!-- LEFT PAGE: Phase Context, Marvel Scenario & Mastery Check -->
+            <div id="bookLeftPage" class="p-6 sm:p-9 flex flex-col justify-between relative border-b lg:border-b-0 lg:border-r border-stone-200/90 bg-gradient-to-br from-[#FFFDF9] to-[#F7F4EC]">
+              <div class="space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="bookChapterBadge" class="font-mono text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-rose-50 text-rose-800 border border-rose-200">
+                    CHAPTER 01 • DIAGNOSTICS
+                  </span>
+                  <span id="bookPageNumberLeft" class="font-mono text-xs text-stone-400">FOLIO 01 / 25</span>
+                </div>
+
+                <div>
+                  <div id="bookHeroLabel" class="font-mono text-xs font-semibold text-amber-800 mb-1">
+                    Iron Man &amp; J.A.R.V.I.S.
+                  </div>
+                  <h3 id="bookCommandTitle" class="font-serif text-3xl sm:text-4xl text-stone-900 leading-tight">
+                    Check if Git is Installed
+                  </h3>
+                </div>
+
+                <div class="bg-white/90 border border-stone-200/90 rounded-2xl p-4 space-y-1.5">
+                  <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-stone-400">
+                    Marvel Real-World Scenario
+                  </div>
+                  <p id="bookScenarioText" class="text-sm text-stone-700 leading-relaxed"></p>
+                </div>
+
+                <div class="space-y-1.5">
+                  <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-stone-400">
+                    Under The Hood
+                  </div>
+                  <p id="bookWhyText" class="text-xs sm:text-sm text-stone-600 leading-relaxed"></p>
+                </div>
+              </div>
+
+              <!-- Left Page Bottom Controls: Previous Page & Mark Mastered -->
+              <div class="pt-6 mt-6 border-t border-stone-200/80 flex flex-wrap items-center justify-between gap-3">
+                <button
+                  id="bookPrevBtn"
+                  onclick="turnPageDelta(-1)"
+                  class="px-4 py-2 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-800 font-mono text-xs font-semibold transition cursor-pointer flex items-center gap-1.5"
+                >
+                  <i class="fa-solid fa-arrow-left"></i>
+                  <span>Prev Page</span>
+                </button>
+
+                <button
+                  id="bookMasteredBtn"
+                  onclick="toggleCurrentPageMastered()"
+                  class="px-4 py-2 rounded-full border border-stone-300 bg-white hover:border-emerald-600 text-stone-800 text-xs font-semibold transition cursor-pointer flex items-center gap-2"
+                >
+                  <i id="bookMasteredIcon" class="fa-regular fa-circle-check text-stone-400"></i>
+                  <span id="bookMasteredLabel">Mark Mastered</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- RIGHT PAGE: Exact Commands, Marvel Terminal Output & Next Page Curl -->
+            <div id="bookRightPage" class="p-6 sm:p-9 flex flex-col justify-between relative bg-gradient-to-bl from-[#FFFDF9] to-[#F6F2E9]">
+              <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-stone-500">
+                    Command &amp; Marvel Terminal Example
+                  </span>
+                  <button
+                    onclick="copyCurrentBookCommands()"
+                    class="px-3 py-1 rounded-full bg-stone-900 hover:bg-rose-700 text-white font-mono text-[11px] font-semibold transition cursor-pointer"
+                  >
+                    <i class="fa-regular fa-copy mr-1"></i>Copy Command
+                  </button>
+                </div>
+
+                <!-- Command Pills -->
+                <div id="bookCommandsList" class="space-y-2"></div>
+
+                <!-- Marvel Terminal Window -->
+                <div class="rounded-2xl bg-[#181615] text-stone-100 p-4 sm:p-5 border border-stone-800 shadow-inner space-y-2">
+                  <div class="flex items-center justify-between border-b border-stone-800 pb-2">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                      <span class="font-mono text-[10px] text-stone-400 ml-1.5">stark-terminal — bash</span>
+                    </div>
+                    <span class="font-mono text-[10px] text-amber-400">EARTH-616</span>
+                  </div>
+                  <pre id="bookTerminalPre" class="font-mono text-xs text-emerald-300 leading-relaxed whitespace-pre-wrap overflow-x-auto"></pre>
+                </div>
+
+                <!-- Step-by-Step Execution Note -->
+                <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-3.5">
+                  <div class="font-mono text-[10px] font-bold uppercase text-amber-900 mb-1">Execution Sequence</div>
+                  <p id="bookStepNote" class="text-xs text-stone-700 leading-relaxed"></p>
+                </div>
+              </div>
+
+              <!-- Right Page Bottom Controls: Next Page -->
+              <div class="pt-6 mt-6 border-t border-stone-200/80 flex items-center justify-between gap-3">
+                <span class="font-mono text-[11px] text-stone-400">Use ← / → keys or click to flip</span>
+                <button
+                  id="bookNextBtn"
+                  onclick="turnPageDelta(1)"
+                  class="px-5 py-2 rounded-full bg-stone-900 hover:bg-rose-700 text-white font-mono text-xs font-semibold transition cursor-pointer flex items-center gap-1.5 shadow-sm"
+                >
+                  <span>Next Page</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+
+              <!-- Interactive Bottom-Right Curled Page Corner -->
+              <button
+                onclick="turnPageDelta(1)"
+                class="page-corner-curl"
+                title="Flip to Next Page"
+                aria-label="Flip to Next Page"
+              ></button>
+            </div>
+
+            <!-- 3D Animated Turning Leaf Overlay -->
+            <div id="turningLeafOverlay" class="turning-leaf pointer-events-none hidden">
+              <div class="leaf-front p-8 flex flex-col justify-between">
+                <div class="font-mono text-xs text-stone-400">TURNING FOLIO...</div>
+                <div id="leafFrontTitle" class="font-serif text-3xl text-stone-800"></div>
+                <div class="font-mono text-[11px] text-stone-400">Multiverse Grimoire</div>
+              </div>
+              <div class="leaf-back p-8 flex flex-col justify-between">
+                <div class="font-mono text-xs text-stone-400">NEXT FOLIO</div>
+                <div id="leafBackTitle" class="font-serif text-3xl text-stone-800"></div>
+                <div class="font-mono text-[11px] text-stone-400">Earth-616 Archive</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact 1–25 Page Index Strip -->
+      <div class="editorial-card rounded-2xl p-4">
+        <div class="flex items-center justify-between mb-2.5">
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-stone-500">Quick Folio Index (Green = Mastered)</span>
+          <span id="indexMasterySummary" class="font-mono text-[11px] text-stone-600">0 of 25 Completed</span>
+        </div>
+        <div id="pageIndexDots" class="flex flex-wrap gap-1.5"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: TVA SACRED TIMELINE MONITOR -->
+    <section id="tvaTimelineSection" data-slide="2" data-title="03. TVA Sacred Timeline" class="deck-section space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-stone-200 pb-4">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-rose-700">Interactive Branching Lab // Earth-616</span>
+          <h2 class="font-serif text-3xl sm:text-5xl text-stone-900 mt-1">
+            TVA <span class="red-hl">Sacred Timeline</span> Monitor
+          </h2>
+        </div>
+        <span class="font-mono text-xs text-stone-500">Click any command to move HEAD across timelines</span>
+      </div>
+
+      <div class="editorial-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <p id="tvaStatusText" class="text-sm text-stone-700">
+            <span class="font-mono font-bold text-stone-900">HEAD</span> is currently anchored on <span class="font-mono font-bold text-sky-700">main (Earth-616)</span>. Trigger a Nexus Event below.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="simTva('branch')" class="px-3.5 py-2 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 font-mono text-xs font-semibold cursor-pointer transition">
+              1. git branch zombieattack
+            </button>
+            <button onclick="simTva('switch')" class="px-3.5 py-2 rounded-full bg-purple-50 hover:bg-purple-100 border border-purple-300 text-purple-950 font-mono text-xs font-semibold cursor-pointer transition">
+              2. git switch zombieattack
+            </button>
+            <button onclick="simTva('merge')" class="px-3.5 py-2 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-950 font-mono text-xs font-semibold cursor-pointer transition">
+              3. git merge zombieattack
+            </button>
+            <button onclick="simTva('prune')" class="px-3.5 py-2 rounded-full bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-950 font-mono text-xs font-semibold cursor-pointer transition">
+              4. git branch -d zombieattack
+            </button>
+          </div>
+        </div>
+
+        <!-- Clean Warm SVG Timeline Diagram -->
+        <div class="bg-[#F6F4EE] rounded-2xl p-4 sm:p-6 border border-stone-200 overflow-hidden">
+          <svg viewBox="0 0 900 135" class="w-full h-32 sm:h-36">
+            <line x1="40" y1="92" x2="860" y2="92" stroke="#0284c7" stroke-width="4" stroke-linecap="round" />
+            <text x="40" y="120" fill="#0369a1" font-family="JetBrains Mono" font-size="12" font-weight="bold">SACRED TIMELINE (main)</text>
+
+            <path
+              id="tvaBranchPath"
+              d="M 240 92 C 300 92, 320 34, 380 34 L 580 34"
+              fill="none"
+              stroke="#d97706"
+              stroke-width="4"
+              stroke-dasharray="8 6"
+              style="opacity: 0.25; transition: all 0.4s ease;"
+            />
+            <path
+              id="tvaMergePath"
+              d="M 580 34 C 640 34, 660 92, 720 92"
+              fill="none"
+              stroke="#059669"
+              stroke-width="4"
+              style="opacity: 0; transition: all 0.4s ease;"
+            />
+            <text id="tvaBranchLabel" x="385" y="19" fill="#b45309" font-family="JetBrains Mono" font-size="12" font-weight="bold" style="opacity: 0.3;">
+              VARIANT BRANCH: zombieattack
+            </text>
+
+            <circle cx="110" cy="92" r="8" fill="#0284c7" />
+            <circle cx="240" cy="92" r="9" fill="#0284c7" stroke="#ffffff" stroke-width="2.5" />
+            <circle id="tvaVariantNode" cx="480" cy="34" r="9" fill="#d97706" style="opacity: 0.25;" />
+            <circle id="tvaMergeNode" cx="720" cy="92" r="9" fill="#059669" style="opacity: 0.25;" />
+
+            <g id="tvaHeadBadge" transform="translate(212, 52)" style="transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);">
+              <rect x="0" y="0" width="56" height="22" rx="11" fill="#be123c" />
+              <text x="28" y="15" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono" font-size="11" font-weight="bold">HEAD</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: IN-PLACE SIX INFINITY STONES MATRIX -->
+    <section id="infinityStonesSection" data-slide="3" data-title="04. Infinity Stones Matrix" class="deck-section space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-stone-200 pb-4">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-rose-700">In-Place Diff &amp; State Explorer</span>
+          <h2 class="font-serif text-3xl sm:text-5xl text-stone-900 mt-1">
+            The Six <span class="red-hl">Infinity Stones</span> Matrix
+          </h2>
+        </div>
+        <span class="font-mono text-xs text-stone-500">Select any stone to inspect live git diff changes in place</span>
+      </div>
+
+      <!-- In-Place Interactive Stone Visualizer -->
+      <div class="editorial-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span id="activeStonePill" class="px-3.5 py-1 rounded-full font-mono text-xs font-bold uppercase tracking-wider bg-emerald-50 text-emerald-800 border border-emerald-300">
+            <i class="fa-solid fa-gem mr-1.5"></i>TIME STONE ACTIVE
+          </span>
+          <span id="timelineCoordsBadge" class="font-mono text-xs text-stone-500">
+            NODE: <strong class="text-stone-900">EARTH-616 // QUANTUM_COMMIT_REWIND</strong>
+          </span>
+        </div>
+
+        <!-- SVG Timeline Energy Conduit -->
+        <div class="bg-[#F6F4EE] rounded-2xl p-4 border border-stone-200 overflow-hidden">
+          <svg viewBox="0 0 1000 185" class="w-full h-36 sm:h-44 select-none">
+            <path d="M 220 100 C 280 100, 310 42, 380 42 L 620 42 C 690 42, 720 100, 780 100" fill="none" stroke="#e11d48" stroke-width="2.5" opacity="0.3" />
+            <text x="415" y="28" fill="#be123c" font-family="JetBrains Mono" font-size="11" font-weight="bold">VARIANT BRANCH // feature/multiverse</text>
+
+            <path d="M 380 100 C 430 100, 450 152, 510 152 L 780 152 C 840 152, 860 100, 920 100" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.3" />
+            <text x="535" y="172" fill="#0369a1" font-family="JetBrains Mono" font-size="11" font-weight="bold">REMOTE ORBIT // origin/github-cloud</text>
+
+            <line x1="50" y1="100" x2="950" y2="100" stroke="#0284c7" stroke-width="4" stroke-linecap="round" />
+            <text x="52" y="123" fill="#0369a1" font-family="JetBrains Mono" font-size="11" font-weight="bold">SACRED TIMELINE // main (Earth-616)</text>
+
+            <path id="stoneTravelTrail" d="M 90 100 L 220 100" fill="none" stroke="#059669" stroke-width="4.5" stroke-linecap="round" class="timeline-energy-flow" />
+
+            <!-- Clickable Stone Nodes -->
+            <g class="cursor-pointer" onclick="activateInfinityStone('soul')">
+              <circle cx="90" cy="100" r="10" fill="#FFFFFF" stroke="#ea580c" stroke-width="3" />
+              <circle cx="90" cy="100" r="4" fill="#ea580c" />
+              <text x="90" y="79" text-anchor="middle" fill="#c2410c" font-family="JetBrains Mono" font-size="10" font-weight="bold">SOUL</text>
+            </g>
+            <g class="cursor-pointer" onclick="activateInfinityStone('time')">
+              <circle cx="220" cy="100" r="10" fill="#FFFFFF" stroke="#059669" stroke-width="3" />
+              <circle cx="220" cy="100" r="4" fill="#059669" />
+              <text x="220" y="79" text-anchor="middle" fill="#047857" font-family="JetBrains Mono" font-size="10" font-weight="bold">TIME</text>
+            </g>
+            <g class="cursor-pointer" onclick="activateInfinityStone('mind')">
+              <circle cx="380" cy="100" r="10" fill="#FFFFFF" stroke="#d97706" stroke-width="3" />
+              <circle cx="380" cy="100" r="4" fill="#d97706" />
+              <text x="380" y="79" text-anchor="middle" fill="#b45309" font-family="JetBrains Mono" font-size="10" font-weight="bold">MIND</text>
+            </g>
+            <g class="cursor-pointer" onclick="activateInfinityStone('reality')">
+              <circle cx="500" cy="42" r="10" fill="#FFFFFF" stroke="#e11d48" stroke-width="3" />
+              <circle cx="500" cy="42" r="4" fill="#e11d48" />
+              <text x="500" y="65" text-anchor="middle" fill="#be123c" font-family="JetBrains Mono" font-size="10" font-weight="bold">REALITY</text>
+            </g>
+            <g class="cursor-pointer" onclick="activateInfinityStone('space')">
+              <circle cx="645" cy="152" r="10" fill="#FFFFFF" stroke="#0284c7" stroke-width="3" />
+              <circle cx="645" cy="152" r="4" fill="#0284c7" />
+              <text x="645" y="135" text-anchor="middle" fill="#0369a1" font-family="JetBrains Mono" font-size="10" font-weight="bold">SPACE</text>
+            </g>
+            <g class="cursor-pointer" onclick="activateInfinityStone('power')">
+              <circle cx="880" cy="100" r="11" fill="#FFFFFF" stroke="#7e22ce" stroke-width="3" />
+              <circle cx="880" cy="100" r="5" fill="#7e22ce" />
+              <text x="880" y="79" text-anchor="middle" fill="#6b21a8" font-family="JetBrains Mono" font-size="10" font-weight="bold">POWER</text>
+            </g>
+
+            <!-- Traveling Orb -->
+            <g id="travelingStoneOrb" transform="translate(220, 100)" style="transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);">
+              <circle id="orbPulseRing" cx="0" cy="0" r="17" fill="none" stroke="#059669" stroke-width="2.5" opacity="0.85" />
+              <polygon id="orbGemCore" points="0,-8 7,0 0,8 -7,0" fill="#FFFFFF" stroke="#059669" stroke-width="2.5" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Diff & Before/After Panel -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div class="lg:col-span-7 rounded-2xl bg-[#181615] text-stone-100 p-4 sm:p-5 flex flex-col justify-between border border-stone-800">
+            <div class="flex items-center justify-between gap-2 border-b border-stone-800 pb-2.5 mb-3">
+              <span id="diffFileHeader" class="font-mono text-xs text-stone-300">diff --git a/zombiestory.md b/zombiestory.md</span>
+              <button onclick="copyCurrentStoneCmd()" class="px-3 py-1 rounded-full bg-stone-800 hover:bg-rose-700 text-stone-100 font-mono text-[11px] font-semibold transition cursor-pointer">
+                <i class="fa-regular fa-copy mr-1"></i>Copy
+              </button>
+            </div>
+            <pre id="stoneDiffOutput" class="font-mono text-xs leading-relaxed whitespace-pre-wrap text-stone-200"></pre>
+          </div>
+
+          <div class="lg:col-span-5 bg-[#FAF9F6] border border-stone-200 rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div>
+              <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-stone-400">Timeline Divergence Analysis</span>
+              <h3 id="stoneDetailTitle" class="font-serif text-2xl text-stone-900 mt-0.5">Time Stone // Snapshot Rewind</h3>
+              <p id="stoneDetailSummary" class="text-xs sm:text-sm text-stone-600 mt-1.5 leading-relaxed"></p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-3">
+                <div class="font-mono text-[10px] font-bold text-rose-800 uppercase">Before State</div>
+                <div id="stoneBeforeState" class="font-mono text-xs text-stone-700 mt-1"></div>
+              </div>
+              <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3">
+                <div class="font-mono text-[10px] font-bold text-emerald-800 uppercase">After Stone Power</div>
+                <div id="stoneAfterState" class="font-mono text-xs text-stone-800 mt-1"></div>
+              </div>
+            </div>
+
+            <div class="bg-white border border-stone-200 rounded-xl px-3 py-2">
+              <code id="stoneActiveCommands" class="font-mono text-xs font-semibold text-stone-800">git restore zombiestory.md</code>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 Stone Selector Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
+          <button type="button" data-stone="time" onclick="activateInfinityStone('time')" class="stone-card-btn stone-active text-left p-4 rounded-2xl border border-emerald-300 bg-emerald-50/40 cursor-pointer">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-serif text-xl text-emerald-900 font-semibold">Time Stone</span>
+              <i class="fa-solid fa-gem text-emerald-600"></i>
+            </div>
+            <p class="font-mono text-[11px] text-stone-600">git restore • git checkout • git switch</p>
+          </button>
+
+          <button type="button" data-stone="space" onclick="activateInfinityStone('space')" class="stone-card-btn text-left p-4 rounded-2xl border border-stone-200 bg-white hover:border-sky-300 cursor-pointer">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-serif text-xl text-sky-900 font-semibold">Space Stone</span>
+              <i class="fa-solid fa-gem text-sky-600"></i>
+            </div>
+            <p class="font-mono text-[11px] text-stone-600">git remote • git push • git pull • git clone</p>
+          </button>
+
+          <button type="button" data-stone="reality" onclick="activateInfinityStone('reality')" class="stone-card-btn text-left p-4 rounded-2xl border border-stone-200 bg-white hover:border-rose-300 cursor-pointer">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-serif text-xl text-rose-900 font-semibold">Reality Stone</span>
+              <i class="fa-solid fa-gem text-rose-600"></i>
+            </div>
+            <p class="font-mono text-[11px] text-stone-600">git branch • git merge • git branch -d</p>
+          </button>
+
+          <button type="button" data-stone="mind" onclick="activateInfinityStone('mind')" class="stone-card-btn text-left p-4 rounded-2xl border border-stone-200 bg-white hover:border-amber-300 cursor-pointer">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-serif text-xl text-amber-900 font-semibold">Mind Stone</span>
+              <i class="fa-solid fa-gem text-amber-600"></i>
+            </div>
+            <p class="font-mono text-[11px] text-stone-600">git status • git diff • git log --oneline</p>
+          </button>
+
+          <button type="button" data-stone="power" onclick="activateInfinityStone('power')" class="stone-card-btn text-left p-4 rounded-2xl border border-stone-200 bg-white hover:border-purple-300 cursor-pointer">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-serif text-xl text-purple-900 font-semibold">Power Stone</span>
+              <i class="fa-solid fa-gem text-purple-600"></i>
+            </div>
+            <p class="font-mono text-[11px] text-stone-600">git init • git add . • git commit • gh pr merge</p>
+          </button>
+
+          <button type="button" data-stone="soul" onclick="activateInfinityStone('soul')" class="stone-card-btn text-left p-4 rounded-2xl border border-stone-200 bg-white hover:border-orange-300 cursor-pointer">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-serif text-xl text-orange-900 font-semibold">Soul Stone</span>
+              <i class="fa-solid fa-gem text-orange-600"></i>
+            </div>
+            <p class="font-mono text-[11px] text-stone-600">git config • gh auth login • .gitignore (.env)</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: GENERATE OFFICIAL CERTIFICATE SECTION (WITH 25/25 GATE) -->
+    <section id="certificateSection" data-slide="4" data-title="05. Official Mastery Certificate" class="deck-section space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-stone-200 pb-4">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-rose-700">Completion Credential // 25 / 25 Mastery Gate</span>
+          <h2 class="font-serif text-3xl sm:text-5xl text-stone-900 mt-1">
+            Generate <span class="red-hl">Official Certificate</span>
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <input
+            id="certRecipientInput"
+            type="text"
+            value="Earth-616 Developer"
+            oninput="updateCertificateRecipient(this.value)"
+            placeholder="Your Full Name on Certificate"
+            class="bg-white border border-stone-300 focus:border-stone-900 rounded-full px-4 py-2 text-xs font-medium text-stone-900 outline-none"
+          />
+          <button
+            onclick="handleCertificateDownloadAttempt()"
+            class="px-5 py-2.5 rounded-full bg-rose-700 hover:bg-rose-800 text-white text-xs font-semibold transition cursor-pointer flex items-center gap-2 shadow-sm"
+          >
+            <i class="fa-solid fa-award"></i>
+            <span>Download Official Certificate</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Real Colorful Engraved Certificate Preview -->
+      <div class="certificate-outer-frame rounded-3xl p-4 sm:p-8 shadow-xl">
+        <div class="certificate-inner-vellum rounded-2xl p-6 sm:p-12 relative overflow-hidden text-center space-y-6">
+          <!-- Colorful Corner Ribbon & Infinity Gem Crest -->
+          <div class="flex items-center justify-center gap-2.5">
+            <span class="w-3 h-3 rounded-full bg-orange-500 shadow-sm"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-600 shadow-sm"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-500 shadow-sm"></span>
+            <span class="px-4 py-1 rounded-full bg-amber-50 border border-amber-300 font-mono text-[11px] font-bold uppercase tracking-widest text-amber-900">
+              EARTH-616 VERSION CONTROL ACADEMY
+            </span>
+            <span class="w-3 h-3 rounded-full bg-rose-600 shadow-sm"></span>
+            <span class="w-3 h-3 rounded-full bg-sky-600 shadow-sm"></span>
+            <span class="w-3 h-3 rounded-full bg-purple-700 shadow-sm"></span>
+          </div>
+
+          <div class="space-y-2">
+            <p class="font-mono text-xs uppercase tracking-[0.25em] text-stone-500">Official Credential of Distinction</p>
+            <h3 class="font-serif text-4xl sm:text-6xl text-stone-900 tracking-tight">
+              Certificate of Multiverse Mastery
+            </h3>
+          </div>
+
+          <p class="text-sm sm:text-base text-stone-600 max-w-xl mx-auto">
+            This certifies that
+          </p>
+
+          <div class="max-w-lg mx-auto border-b-2 border-amber-500/70 pb-2">
+            <div id="certDisplayName" class="font-serif italic text-3xl sm:text-5xl text-rose-800">
+              Earth-616 Developer
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-sm text-stone-600 max-w-2xl mx-auto leading-relaxed">
+            has successfully completed all <strong>25 Git &amp; GitHub Field Manual Folios</strong> across Suit Calibration, Hall of Armor Snapshots, TVA Branched Timelines, and S.H.I.E.L.D. Cloud Operations.
+          </p>
+
+          <!-- Certificate Footer: Date, Embossed Foil Seal & Kamal Aidi Signature Above Name -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 items-end pt-6 border-t border-stone-200/80 max-w-3xl mx-auto">
+            <div class="text-center">
+              <div id="certDateDisplay" class="font-mono text-xs font-bold text-stone-800">December 15, 2026</div>
+              <div class="w-32 h-px bg-stone-300 mx-auto my-1.5"></div>
+              <div class="font-mono text-[10px] uppercase tracking-wider text-stone-400">Date of Issuance</div>
+            </div>
+
+            <!-- Gold & Crimson Foil Seal -->
+            <div class="flex flex-col items-center justify-center">
+              <div class="w-20 h-20 rounded-full bg-gradient-to-br from-amber-300 via-amber-500 to-rose-700 p-1 shadow-md flex items-center justify-center">
+                <div class="w-full h-full rounded-full bg-[#FFFDF9] border-2 border-amber-600 flex flex-col items-center justify-center">
+                  <span class="font-serif italic text-xl font-bold text-rose-800 leading-none">25/25</span>
+                  <span class="font-mono text-[8px] font-bold uppercase tracking-widest text-amber-900 mt-0.5">VERIFIED</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Signature Directly Above Author Name -->
+            <div class="text-center flex flex-col items-center">
+              <svg class="w-36 h-14 text-stone-900" viewBox="0 0 220 95" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Kamal Aidi Signature">
+                <path d="M52 14 L64 84" stroke="#1C1917" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M126 18 L24 44 L98 46 L34 62 L114 58" stroke="#1C1917" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M108 24 C95 22, 88 38, 102 42 C116 45, 120 26, 108 24 Z" stroke="#1C1917" stroke-width="2.1"/>
+                <path d="M104 28 L104 42 M98 34 L112 31" stroke="#1C1917" stroke-width="1.9" stroke-linecap="round"/>
+                <path d="M114 38 C126 30, 136 36, 124 46 C136 48, 134 58, 118 58 C108 58, 104 68, 116 68 C126 68, 124 54, 116 58 L148 86" stroke="#1C1917" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M104 70 L152 63 M108 77 L148 71" stroke="#1C1917" stroke-width="2.1" stroke-linecap="round"/>
+              </svg>
+              <div class="w-40 h-px bg-stone-400 my-1"></div>
+              <div class="font-serif text-lg font-bold text-stone-900">Kamal Aidi</div>
+              <div class="font-mono text-[10px] uppercase tracking-wider text-stone-500">Author &amp; Lead Architect</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         DEDICATED AUTHOR SECTION AT THE BOTTOM
+    ========================================================== -->
+    <footer id="authorSection" class="pt-8 border-t border-stone-200">
+      <div class="editorial-card rounded-3xl p-7 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div class="flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
+          <!-- Handwritten Signature Directly Above Author Name -->
+          <div class="flex flex-col items-center">
+            <svg class="w-40 h-16 text-stone-900" viewBox="0 0 220 95" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Kamal Aidi Handwritten Signature">
+              <path d="M52 14 L64 84" stroke="#1C1917" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M126 18 L24 44 L98 46 L34 62 L114 58" stroke="#1C1917" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M108 24 C95 22, 88 38, 102 42 C116 45, 120 26, 108 24 Z" stroke="#1C1917" stroke-width="2.1"/>
+              <path d="M104 28 L104 42 M98 34 L112 31" stroke="#1C1917" stroke-width="1.9" stroke-linecap="round"/>
+              <path d="M114 38 C126 30, 136 36, 124 46 C136 48, 134 58, 118 58 C108 58, 104 68, 116 68 C126 68, 124 54, 116 58 L148 86" stroke="#1C1917" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M104 70 L152 63 M108 77 L148 71" stroke="#1C1917" stroke-width="2.1" stroke-linecap="round"/>
+            </svg>
+            <div class="w-40 h-px bg-stone-300 my-1"></div>
+            <div class="font-serif text-2xl sm:text-3xl text-stone-900">
+              <span class="red-hl">Kamal Aidi</span>
+            </div>
+            <div class="font-mono text-[11px] uppercase tracking-widest text-stone-500 mt-1">
+              Author &amp; Software Architect
+            </div>
+          </div>
+
+          <div class="hidden sm:block w-px h-24 bg-stone-200"></div>
+
+          <div class="max-w-md space-y-1.5">
+            <div class="font-mono text-[11px] font-bold uppercase tracking-wider text-rose-700">Editorial Colophon</div>
+            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+              Crafted with precision to turn version control from intimidating terminal syntax into an intuitive, tactile multiverse manual.
+            </p>
+          </div>
+        </div>
+
+        <!-- Clean Icon-Only Contact Mail Redirect Button -->
+        <a
+          href="mailto:kamalaidi999@gmail.com?subject=Multiverse%20Git%20%26%20GitHub%20Field%20Manual"
+          class="px-5 py-3 rounded-full bg-stone-900 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-2.5 shadow-sm"
+          title="Contact Author via Email"
+        >
+          <i class="fa-solid fa-envelope"></i>
+          <span>Contact</span>
+        </a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       VIEW 2: "GOTCH YOU!" INCOMPLETE MASTERY AUDIT PAGE
+  ========================================================== -->
+  <section id="gotchaAuditView" class="hidden min-h-[82vh] max-w-4xl mx-auto px-4 sm:px-6 pt-12 pb-20">
+    <div class="editorial-card rounded-3xl p-8 sm:p-12 border-2 border-rose-300 text-center space-y-6">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-100 text-rose-800 font-mono text-xs font-bold uppercase tracking-widest">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        TVA INTEGRITY AUDIT FAILED
+      </div>
+
+      <h1 class="font-serif text-5xl sm:text-7xl text-stone-900 tracking-tight">
+        <span class="red-hl">GOTCH YOU!</span>
+      </h1>
+
+      <p id="gotchaSubtitle" class="text-base sm:text-lg text-stone-600 max-w-xl mx-auto leading-relaxed">
+        You tried to download the Official Mastery Certificate before mastering all 25 pages of the Grimoire!
+      </p>
+
+      <div class="bg-[#FAF9F6] border border-stone-200 rounded-2xl p-5 text-left space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-xs font-bold uppercase text-rose-800">Remaining Unmastered Folios</span>
+          <span id="gotchaRemainingBadge" class="font-mono text-xs font-bold text-stone-700">25 Left</span>
+        </div>
+        <div id="gotchaMissingList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-64 overflow-y-auto pr-1"></div>
+      </div>
+
+      <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+        <button
+          onclick="returnFromGotchaToBook()"
+          class="px-6 py-3 rounded-full bg-stone-900 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold transition cursor-pointer flex items-center gap-2"
+        >
+          <i class="fa-solid fa-book-open"></i>
+          <span>Return to Grimoire &amp; Finish Pages</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 3: DEDICATED DOWNLOAD APP VIEW (ANDROID & iOS)
+  ========================================================== -->
+  <section id="downloadAppView" class="hidden min-h-[82vh] max-w-2xl mx-auto px-4 sm:px-6 pt-12 pb-20">
+    <div class="editorial-card rounded-3xl p-7 sm:p-10 space-y-6 relative">
+      <div class="flex items-center justify-between">
+        <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-rose-700">
+          MOBILE &amp; PLAY STORE EDITION
+        </span>
+        <button
+          onclick="showMainWorkspace()"
+          class="px-3.5 py-1.5 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-800 font-mono text-xs font-semibold transition cursor-pointer"
+        >
+          ← Back to Manual
+        </button>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="font-serif text-3xl sm:text-5xl text-stone-900">
+          Download <span class="red-hl">Multiverse Git &amp; GitHub</span>
+        </h2>
+        <p class="text-sm text-stone-600 leading-relaxed">
+          Choose your mobile platform below to package and download the offline application directly to your device.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+        <!-- Continue download with Android -->
+        <button
+          onclick="triggerAndroidApkDownload()"
+          class="p-5 rounded-2xl bg-stone-900 hover:bg-emerald-900 text-white text-left transition cursor-pointer flex flex-col justify-between gap-4 shadow-md group"
+        >
+          <div class="flex items-center justify-between">
+            <span class="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center text-2xl text-emerald-400">
+              <i class="fa-brands fa-android"></i>
+            </span>
+            <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300">
+              .APK PACKAGE
+            </span>
+          </div>
+          <div>
+            <div class="font-semibold text-base">Continue download with Android</div>
+            <div class="font-mono text-[11px] text-stone-300 mt-1">Saves Multiverse Git &amp; GitHub.apk</div>
+          </div>
+        </button>
+
+        <!-- Continue download with iOS -->
+        <button
+          onclick="triggerIosProfileDownload()"
+          class="p-5 rounded-2xl bg-white hover:bg-stone-50 border-2 border-stone-900 text-stone-900 text-left transition cursor-pointer flex flex-col justify-between gap-4 shadow-sm"
+        >
+          <div class="flex items-center justify-between">
+            <span class="w-11 h-11 rounded-2xl bg-stone-100 flex items-center justify-center text-2xl text-stone-900">
+              <i class="fa-brands fa-apple"></i>
+            </span>
+            <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-stone-100 text-stone-700">
+              iOS WEB-CLIP
+            </span>
+          </div>
+          <div>
+            <div class="font-semibold text-base">Continue download with iOS</div>
+            <div class="font-mono text-[11px] text-stone-500 mt-1">Saves iOS Profile &amp; Safari Install</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Download Packaging Status Box -->
+      <div id="downloadStatusPanel" class="hidden bg-[#FAF9F6] border border-stone-200 rounded-2xl p-4 space-y-2">
+        <div class="flex items-center justify-between font-mono text-xs">
+          <span id="downloadStatusTitle" class="font-bold text-stone-900">Packaging Binary...</span>
+          <span id="downloadStatusPct" class="text-rose-700 font-bold">100%</span>
+        </div>
+        <div class="w-full h-2 bg-stone-200 rounded-full overflow-hidden">
+          <div id="downloadStatusBar" class="h-full bg-rose-700 transition-all duration-300" style="width: 100%;"></div>
+        </div>
+        <p id="downloadStatusDesc" class="text-xs text-stone-600 leading-relaxed"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       USER SIGN IN / SIGN UP MODAL
+  ========================================================== -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-stone-950/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="editorial-card rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-5 relative shadow-2xl">
+      <button
+        onclick="closeAuthModal()"
+        class="absolute top-5 right-5 w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 flex items-center justify-center cursor-pointer"
+        aria-label="Close Modal"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div>
+        <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-rose-700">AVENGERS ARCHIVE ACCESS</span>
+        <h3 id="authModalTitle" class="font-serif text-3xl text-stone-900 mt-0.5">Sign In to Track Mastery</h3>
+        <p id="authContextBanner" class="text-xs text-stone-600 mt-1">
+          Sign in to unlock <strong>Mark Mastered</strong> checkpoints and generate your official certificate.
+        </p>
+      </div>
+
+      <div class="flex gap-2 p-1 rounded-full bg-stone-100 border border-stone-200">
+        <button id="tabLoginBtn" onclick="switchAuthTab('login')" class="flex-1 py-1.5 rounded-full bg-white text-stone-900 text-xs font-semibold shadow-sm cursor-pointer">
+          Sign In
+        </button>
+        <button id="tabSignupBtn" onclick="switchAuthTab('signup')" class="flex-1 py-1.5 rounded-full text-stone-600 text-xs font-semibold cursor-pointer">
+          Create Account
+        </button>
+      </div>
+
+      <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-3.5">
+        <div id="authNameField" class="hidden">
+          <label class="block font-mono text-[11px] font-semibold text-stone-700 mb-1">Full Name</label>
+          <input id="authNameInput" type="text" placeholder="Tony Stark" class="w-full bg-white border border-stone-300 focus:border-stone-900 rounded-xl px-3.5 py-2 text-xs text-stone-900 outline-none" />
+        </div>
+        <div>
+          <label class="block font-mono text-[11px] font-semibold text-stone-700 mb-1">Email Address</label>
+          <input id="authEmailInput" type="email" required placeholder="demo@multiverse.dev" class="w-full bg-white border border-stone-300 focus:border-stone-900 rounded-xl px-3.5 py-2 text-xs text-stone-900 outline-none" />
+        </div>
+        <div>
+          <label class="block font-mono text-[11px] font-semibold text-stone-700 mb-1">Password</label>
+          <input id="authPasswordInput" type="password" required placeholder="••••••••" class="w-full bg-white border border-stone-300 focus:border-stone-900 rounded-xl px-3.5 py-2 text-xs text-stone-900 outline-none" />
+        </div>
+
+        <div id="authErrorBox" class="hidden text-xs font-medium text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></div>
+
+        <button type="submit" id="authSubmitBtn" class="w-full py-2.5 rounded-full bg-stone-900 hover:bg-rose-700 text-white text-xs font-semibold transition cursor-pointer">
+          Sign In
+        </button>
+      </form>
+
+      <div class="pt-2 border-t border-stone-200 flex items-center justify-between">
+        <span class="font-mono text-[11px] text-stone-500">Instant access:</span>
+        <button
+          type="button"
+          onclick="loginWithDemoAccount()"
+          class="px-3.5 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 font-mono text-[11px] font-semibold transition cursor-pointer"
+        >
+          Use Demo Account
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FLOATING BOTTOM SLIDE / DECK CONTROLLER
+  ========================================================== -->
+  <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 bg-white/95 backdrop-blur-md border border-stone-300 rounded-full px-4 py-2 shadow-lg flex items-center gap-3">
+    <button onclick="stepSlide(-1)" class="w-7 h-7 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-800 flex items-center justify-center text-xs transition cursor-pointer" title="Previous Section">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    <div class="text-center min-w-[155px]">
+      <div id="slideIndicator" class="font-mono text-[10px] font-bold text-rose-700">SECTION 1 / 5</div>
+      <div id="slideTitleBadge" class="text-[11px] font-medium text-stone-700 truncate">01. Editorial Overview</div>
+    </div>
+    <button onclick="stepSlide(1)" class="w-7 h-7 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-800 flex items-center justify-center text-xs transition cursor-pointer" title="Next Section">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+    <button onclick="togglePresentationMode()" class="pl-2.5 border-l border-stone-200 font-mono text-[11px] font-semibold text-stone-700 hover:text-rose-700 cursor-pointer">
+      <span id="deckModeLabel">All View</span>
+    </button>
+  </div>
+
+  <!-- Copy Notification Toast -->
+  <div id="hudToast" class="fixed top-20 right-5 z-50 translate-x-full opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-stone-900 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 font-mono text-xs">
+      <i class="fa-solid fa-check-circle text-emerald-400"></i>
+      <div>
+        <div class="font-bold">COPIED TO CLIPBOARD</div>
+        <div id="toastCmdText" class="text-stone-300 truncate max-w-[220px]">git status</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modular JavaScript Files in Proper Execution Order -->
+  <script src="./js/data.js"></script>
+  <script src="./js/audio.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

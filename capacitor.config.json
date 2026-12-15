@@ -1,0 +1,13 @@
+{
+  "appId": "com.kamalaidi.multiversegit",
+  "appName": "Multiverse Git & GitHub",
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#FAF9F6"
+  }
+}

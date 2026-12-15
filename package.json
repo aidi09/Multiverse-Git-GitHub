@@ -1,0 +1,18 @@
+{
+  "name": "multiverse-git-and-github",
+  "version": "1.0.0",
+  "description": "Multiverse Git & GitHub — Interactive Editorial Field Manual by Kamal Aidi",
+  "author": "Kamal Aidi <kamalaidi999@gmail.com>",
+  "license": "MIT",
+  "scripts": {
+    "android:init": "npx cap add android",
+    "android:sync": "npx cap sync android",
+    "android:open": "npx cap open android",
+    "playstore:aab": "cd android && ./gradlew bundleRelease"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  }
+}
